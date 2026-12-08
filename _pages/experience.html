@@ -12,29 +12,40 @@ permalink: /experience/
   <div class="timeline">
     {% for position in site.data.profile.positions %}
     <article class="timeline-item">
-      <p class="timeline-date">{{ position.period }}</p>
-      <div class="appointment{% if position.logo %} appointment-with-logo{% endif %}">
-        <div class="timeline-body">
-          <h3 class="entry-title">{{ position.institution }}</h3>
-          <p class="entry-meta">{{ position.role }}</p>
-          <p>{{ position.description }}</p>
-          {% if position.url %}
-            {% if position.url contains '://' %}
-              <a class="text-link" href="{{ position.url }}">Research group</a>
-            {% else %}
-              <a class="text-link" href="{{ position.url | relative_url }}">Explore the projects</a>
-            {% endif %}
+      {% include timeline-period.html entry=position %}
+      <div class="timeline-body">
+        <h3 class="entry-title">{{ position.institution }}</h3>
+        <p class="entry-meta">{{ position.role }}</p>
+        <p>{{ position.description }}</p>
+        {% if position.url %}
+          {% if position.url contains '://' %}
+            <a class="text-link" href="{{ position.url }}">Research group</a>
+          {% else %}
+            <a class="text-link" href="{{ position.url | relative_url }}">Explore the projects</a>
           {% endif %}
-        </div>
-        {% if position.logo %}
-        <img class="appointment-logo" src="{{ position.logo | relative_url }}" alt="" width="112" height="64" loading="lazy">
         {% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
 </section>
-<section class="content-section"><div class="section-heading"><div><p class="eyebrow">Foundations</p><h2>Education</h2></div></div><div class="timeline">{% for education in site.data.profile.education %}<article class="timeline-item"><p class="timeline-date">{{ education.period }}</p><div class="timeline-body"><h3 class="entry-title">{{ education.institution }}</h3><p class="entry-meta">{{ education.degree }}</p><p>{{ education.detail }}</p></div></article>{% endfor %}</div></section>
+<section class="content-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">Foundations</p><h2>Education</h2></div>
+  </div>
+  <div class="timeline">
+    {% for education in site.data.profile.education %}
+    <article class="timeline-item">
+      {% include timeline-period.html entry=education %}
+      <div class="timeline-body">
+        <h3 class="entry-title">{{ education.institution }}</h3>
+        <p class="entry-meta">{{ education.degree }}</p>
+        <p>{{ education.detail }}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
 <section class="content-section honours-section" id="honours" aria-labelledby="honours-title">
   <h2 id="honours-title">Fellowships & honours</h2>
   <div class="honours-list">

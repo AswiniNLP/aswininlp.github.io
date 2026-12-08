@@ -186,14 +186,9 @@ p { margin: 0 0 1.2rem; }
 .timeline { border-top: 1px solid var(--line); }
 .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 35px; border-bottom: 1px solid var(--line); padding: 28px 0; }
 .timeline-body { min-width: 0; }
-.appointment-with-logo {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(78px, 13vw, 112px);
-  align-items: start;
-  gap: clamp(12px, 3vw, 30px);
-}
-.appointment-logo {
-  width: 100%;
+.timeline-logo {
+  width: 112px;
+  margin-top: 10px;
   height: 64px;
   padding: 7px;
   object-fit: contain;
