@@ -29,7 +29,7 @@ travel_map: true
   <p id="travel-instructions" hidden>Select a destination to zoom in on the map.</p>
   <ul class="travel-destinations">
     {% for place in site.data.travel %}
-    <li><a href="#map-{{ place.id }}" data-travel-place="{{ place.id }}"><strong>{{ place.name }}</strong>{% if place.country or place.note %}<span>{{ place.country | default: place.note }}</span>{% endif %}</a></li>
+    <li><a href="#map-{{ place.id }}" data-travel-place="{{ place.id }}"><strong>{{ place.name }}</strong><span>{{ place.country }}</span></a></li>
     {% endfor %}
   </ul>
 </section>
