@@ -9,7 +9,8 @@ date: 2025-04-29
 venue: "Conference of the Nations of the Americas Chapter of the Association for Computational Linguistics"
 venue_short: "NAACL 2025"
 research_area: "Evaluation & human judgment"
-authors: "Amey Hengle, Aswini Kumar Padhi, Anil Bandhakavi, Tanmoy Chakraborty"
+authors: "Amey Hengle*, Aswini Padhi*, Anil Bandhakavi, Tanmoy Chakraborty"
+contribution_note: "* Equal contribution"
 selected: true
 summary: "A human-annotated benchmark and calibrated LLM evaluator for assessing counterspeech across relevance, aggressiveness, argument coherence, and suitability."
 excerpt: "Evaluating counterspeech through distinct quality dimensions and their agreement with human judgment."

@@ -9,8 +9,8 @@ date: 2024-06-17
 venue: "Conference of the North American Chapter of the Association for Computational Linguistics"
 venue_short: "NAACL 2024"
 research_area: "Counterspeech & alignment"
-authors: "Amey Hengle, Aswini Kumar, Sahajpreet Singh, Anil Bandhakavi, Md Shad Akhtar, Tanmoy Chakraborty"
-contribution_note: "Amey Hengle and Aswini Kumar contributed equally."
+authors: "Amey Hengle*, Aswini Padhi*, Sahajpreet Singh, Anil Bandhakavi, Md Shad Akhtar, Tanmoy Chakraborty"
+contribution_note: "* Equal contribution"
 selected: true
 summary: "CoARL combines instruction tuning, low-rank adaptation, and AI feedback to generate counterspeech that follows a requested intent while limiting toxicity."
 excerpt: "Learning the implications of hateful statements to generate context-aware, intent-conditioned counterspeech."
