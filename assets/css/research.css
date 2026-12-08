@@ -186,6 +186,21 @@ p { margin: 0 0 1.2rem; }
 .timeline { border-top: 1px solid var(--line); }
 .timeline-item { display: grid; grid-template-columns: 180px 1fr; gap: 35px; border-bottom: 1px solid var(--line); padding: 28px 0; }
 .timeline-body { min-width: 0; }
+.appointment-with-logo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(78px, 13vw, 112px);
+  align-items: start;
+  gap: clamp(12px, 3vw, 30px);
+}
+.appointment-logo {
+  width: 100%;
+  height: 64px;
+  padding: 7px;
+  object-fit: contain;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
 .timeline-body p:last-child { margin-bottom: 0; }
 .timeline-body > p { font-size: .9375rem; line-height: 1.8; max-width: 760px; }
 .entry-title { font-size: 1.6rem; margin-bottom: 10px; line-height: 1.4; }
