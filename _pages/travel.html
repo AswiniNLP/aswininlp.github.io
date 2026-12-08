@@ -1,0 +1,35 @@
+---
+layout: research
+title: "Map of my travel"
+permalink: /travel/
+travel_map: true
+---
+
+<section class="content-section travel-section" aria-labelledby="destinations-title">
+  <figure class="travel-figure">
+    <div class="travel-map-toolbar">
+      <p id="travel-view" role="status">World view</p>
+      <button type="button" id="travel-reset" hidden>Reset map</button>
+    </div>
+    <svg class="travel-map" viewBox="0 0 1200 600" role="img" aria-labelledby="travel-map-title">
+      <title id="travel-map-title">World map marked with ten travel destinations</title>
+      <image href="{{ '/assets/images/travel-world.svg' | relative_url }}" width="1200" height="600"/>
+      {% for place in site.data.travel %}
+        {% assign x = place.lon | plus: 180 | times: 10 | divided_by: 3.0 %}
+        {% assign y = 90 | minus: place.lat | times: 10 | divided_by: 3.0 %}
+        <circle id="map-{{ place.id }}" class="travel-marker" cx="{{ x }}" cy="{{ y }}" r="4" vector-effect="non-scaling-stroke">
+          <title>{{ place.name }}{% if place.country %}, {{ place.country }}{% endif %}</title>
+        </circle>
+      {% endfor %}
+    </svg>
+    <figcaption>Map coastlines from <a href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/">Natural Earth</a>.</figcaption>
+  </figure>
+
+  <h2 id="destinations-title">Destinations</h2>
+  <p id="travel-instructions" hidden>Select a destination to zoom in on the map.</p>
+  <ul class="travel-destinations">
+    {% for place in site.data.travel %}
+    <li><a href="#map-{{ place.id }}" data-travel-place="{{ place.id }}"><strong>{{ place.name }}</strong>{% if place.country or place.note %}<span>{{ place.country | default: place.note }}</span>{% endif %}</a></li>
+    {% endfor %}
+  </ul>
+</section>

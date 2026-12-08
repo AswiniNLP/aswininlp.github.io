@@ -6,6 +6,8 @@ main:
     url: /publications/
   - title: Experience
     url: /experience/
+  - title: Map of my travel
+    url: /travel/
   - title: Teaching
     url: /teaching/
   - title: Talks

@@ -1,0 +1,59 @@
+- id: vienna
+  name: Vienna
+  country: Austria
+  lat: 48.21
+  lon: 16.37
+
+- id: minneapolis
+  name: Minneapolis
+  country: United States
+  lat: 44.98
+  lon: -93.27
+
+- id: chicago
+  name: Chicago
+  country: United States
+  lat: 41.88
+  lon: -87.63
+
+- id: abu-dhabi
+  name: Abu Dhabi
+  country: United Arab Emirates
+  lat: 24.45
+  lon: 54.38
+
+- id: dubai
+  name: Dubai
+  country: United Arab Emirates
+  lat: 25.20
+  lon: 55.27
+
+- id: budapest
+  name: Budapest
+  country: Hungary
+  lat: 47.50
+  lon: 19.04
+
+- id: santorini
+  name: Santorini
+  country: Greece
+  lat: 36.42
+  lon: 25.43
+
+- id: finland
+  name: Finland
+  note: Approximate country marker
+  lat: 64.50
+  lon: 26.00
+
+- id: paris
+  name: Paris
+  country: France
+  lat: 48.86
+  lon: 2.35
+
+- id: tallinn
+  name: Tallinn
+  country: Estonia
+  lat: 59.44
+  lon: 24.75

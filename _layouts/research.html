@@ -20,6 +20,7 @@
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script src="{{ '/assets/js/research.js' | relative_url }}" defer></script>
   <script src="{{ '/assets/js/appearance.js' | relative_url }}" defer></script>
+  {% if page.travel_map %}<script src="{{ '/assets/js/travel.js' | relative_url }}" defer></script>{% endif %}
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":{{ site.author.name | jsonify }},"url":{{ '/' | absolute_url | jsonify }},"image":{{ '/images/optimized/profile_photo.webp' | absolute_url | jsonify }},"jobTitle":"Doctoral Researcher","affiliation":{"@type":"Organization","name":"Indian Institute of Technology Delhi"},"sameAs":[{{ site.author.googlescholar | jsonify }},{{ site.author.orcid | jsonify }},"https://github.com/AswiniNLP"]}
   </script>
@@ -35,6 +36,7 @@
         <a href="{{ '/#research' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Research</a>
         <a href="{{ '/publications/' | relative_url }}"{% if page.url contains '/publication' %} aria-current="page"{% endif %}>Publications</a>
         <a href="{{ '/experience/' | relative_url }}"{% if page.url contains '/experience' or page.url contains '/industry' %} aria-current="page"{% endif %}>Experience</a>
+        <a href="{{ '/travel/' | relative_url }}"{% if page.url == '/travel/' %} aria-current="page"{% endif %}>Map of my travel</a>
         <details class="nav-more"><summary{% if page.url contains '/teaching' or page.url contains '/talks' or page.url contains '/portfolio' or page.url contains '/year-archive' or page.url contains '/posts/' %} class="is-current"{% endif %}>Explore <span aria-hidden="true">⌄</span></summary><div class="nav-dropdown"><a href="{{ '/#news' | relative_url }}">News</a><a href="{{ '/teaching/' | relative_url }}">Teaching & mentorship</a><a href="{{ '/talks/' | relative_url }}">Talks & presentations</a><a href="{{ '/portfolio/' | relative_url }}">Academic life</a><a href="{{ '/year-archive/' | relative_url }}">Notes & essays</a><a href="{{ '/industry/' | relative_url }}">Industry projects</a></div></details>
         <a class="nav-cv" href="{{ '/files/cv.pdf' | relative_url }}">Curriculum vitae <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 2h6l4 4v12H4V2h2Zm5 0v5h5M7 11h6M7 14h6" stroke="currentColor" stroke-width="1.4"/></svg></a>
       </nav>
