@@ -582,19 +582,14 @@ p { margin: 0 0 1.2rem; }
   background: var(--paper);
 }
 .travel-map {
-  display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 2;
-  color: var(--teal);
-  background: var(--wash);
+  height: clamp(340px, 52vw, 580px);
+  isolation: isolate;
+  background: #aad3df;
   border: 1px solid var(--line);
   border-radius: 10px;
 }
-.travel-marker { fill: currentColor; stroke: var(--paper); stroke-width: 1.25px; }
-.travel-marker:target, .travel-marker.is-active { fill: var(--ink); stroke-width: 2px; }
-.travel-map.is-zoomed .travel-marker { r: 1.5px; }
-.travel-map.is-zoomed .travel-marker.is-active { r: 2.1px; }
+.travel-map .leaflet-popup-content { font-size: .875rem; }
 .travel-figure figcaption, #travel-instructions { margin-top: 8px; font-size: .875rem; color: var(--muted); }
 .travel-destinations {
   display: grid;

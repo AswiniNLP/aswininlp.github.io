@@ -40,6 +40,12 @@
   lat: 36.42
   lon: 25.43
 
+- id: athens
+  name: Athens
+  country: Greece
+  lat: 37.98
+  lon: 23.73
+
 - id: helsinki
   name: Helsinki
   country: Finland

@@ -1,53 +1,72 @@
 (() => {
   'use strict';
-  const map = document.querySelector('.travel-map');
-  const viewLabel = document.querySelector('#travel-view');
+  const container = document.querySelector('#travel-map');
+  if (!window.L) return;
+
+  const { L } = window;
+  const label = document.querySelector('#travel-view');
+  const error = document.querySelector('#travel-map-error');
   const reset = document.querySelector('#travel-reset');
   const places = document.querySelector('.travel-destinations');
-  const worldView = map.getAttribute('viewBox');
-  let activeMarker = null;
   let activeLink = null;
 
-  function resetSelection() {
-    if (activeMarker) activeMarker.classList.remove('is-active');
+  container.hidden = false;
+  document.querySelector('.travel-map-toolbar').hidden = false;
+  document.querySelector('#travel-instructions').hidden = false;
+
+  const map = L.map(container, {
+    minZoom: 0,
+    maxZoom: 18,
+    maxBounds: [[-85, -180], [85, 180]],
+    scrollWheelZoom: false,
+  });
+
+  let tilesAvailable = false;
+  const tiles = L.tileLayer(container.dataset.tileUrl, {
+    noWrap: true,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  });
+  tiles.on('tileload', () => {
+    tilesAvailable = true;
+    error.hidden = true;
+  });
+  tiles.on('load', () => { error.hidden = tilesAvailable; });
+  tiles.addTo(map);
+
+  function showWorld() {
+    map.closePopup();
+    map.setView([27, 0], map.getSize().x >= 1024 ? 2 : 1, { animate: false });
+    label.textContent = 'World view';
     if (activeLink) activeLink.removeAttribute('aria-current');
-    activeMarker = null;
     activeLink = null;
   }
 
-  places.addEventListener('click', event => {
-    const link = event.target.closest('[data-travel-place]');
-    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const marker = document.getElementById('map-' + link.dataset.travelPlace);
-    if (!marker) return;
-    event.preventDefault();
-
-    resetSelection();
-    activeMarker = marker;
+  function select(link, title) {
+    if (activeLink) activeLink.removeAttribute('aria-current');
     activeLink = link;
-    marker.classList.add('is-active');
     link.setAttribute('aria-current', 'location');
-    const x = marker.cx.baseVal.value;
-    const y = marker.cy.baseVal.value;
-    map.setAttribute('viewBox', `${x - 65} ${y - 32.5} 130 65`);
-    map.classList.add('is-zoomed');
-    viewLabel.textContent = marker.querySelector('title').textContent.trim();
-    reset.hidden = false;
-    const figure = map.closest('figure');
-    if (figure.getBoundingClientRect().bottom < window.innerHeight * 0.35) {
-      figure.scrollIntoView({ block: 'start' });
-    }
-  });
+    label.textContent = title;
+  }
 
-  reset.addEventListener('click', () => {
-    const previousLink = activeLink;
-    resetSelection();
-    map.setAttribute('viewBox', worldView);
-    map.classList.remove('is-zoomed');
-    viewLabel.textContent = 'World view';
-    reset.hidden = true;
-    if (previousLink) previousLink.focus({ preventScroll: true });
-  });
+  for (const link of places.querySelectorAll('[data-lat]')) {
+    const coordinates = [Number(link.dataset.lat), Number(link.dataset.lon)];
+    const title = [...link.children].map(child => child.textContent.trim()).join(', ');
+    const popup = document.createElement('strong');
+    popup.textContent = title;
+    const marker = L.marker(coordinates, { title, alt: title }).addTo(map).bindPopup(popup);
+    marker.on('popupopen', () => select(link, title));
 
-  document.querySelector('#travel-instructions').hidden = false;
+    link.addEventListener('click', event => {
+      if (!error.hidden || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      map.setView(coordinates, 11, { animate: false });
+      marker.openPopup();
+      if (container.getBoundingClientRect().bottom < window.innerHeight * 0.35) {
+        container.closest('figure').scrollIntoView({ block: 'start' });
+      }
+    });
+  }
+
+  reset.addEventListener('click', showWorld);
+  showWorld();
 })();
