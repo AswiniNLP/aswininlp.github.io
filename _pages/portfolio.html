@@ -11,7 +11,7 @@ description: "A few moments from the people, places, and conversations that shap
     {% assign highlights = site.portfolio | sort: 'date' | reverse %}
     {% for highlight in highlights %}
     <article class="gallery-card">
-      <img class="gallery-image" src="{{ highlight.image | relative_url }}" alt="{{ highlight.image_alt | escape }}" loading="lazy" width="{{ highlight.image_width }}" height="{{ highlight.image_height }}">
+      <img class="gallery-image{% if highlight.full_photo %} full-photo{% endif %}" src="{{ highlight.image | relative_url }}" alt="{{ highlight.image_alt | escape }}" {% unless forloop.index <= 2 %}loading="lazy"{% endunless %} width="{{ highlight.image_width }}" height="{{ highlight.image_height }}">
       <div class="gallery-body">
         <p class="entry-meta">{{ highlight.label }} · {{ highlight.display_date }}</p>
         <h2 class="entry-title"><a href="{{ highlight.url | relative_url }}">{{ highlight.title }}</a></h2>

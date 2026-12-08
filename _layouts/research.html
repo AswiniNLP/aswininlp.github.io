@@ -47,7 +47,7 @@
         {% if page.description %}<p class="page-description">{{ page.description }}</p>{% elsif page.summary %}<p class="page-description">{{ page.summary }}</p>{% endif %}
         {% if page.authors %}<p class="paper-authors">{{ page.authors | escape }}</p>{% endif %}
         {% if page.contribution_note %}<p class="entry-meta">{{ page.contribution_note }}</p>{% endif %}
-        {% if page.collection == 'publications' %}<p class="entry-meta">{% if page.status %}{{ page.status }}{% else %}{{ page.venue }} · {{ page.date | date: '%Y' }}{% endif %}</p>{% endif %}
+        {% if page.collection == 'publications' %}<p class="entry-meta">{{ page.venue }} · {{ page.date | date: '%Y' }}</p>{% endif %}
         {% if page.collection == 'talks' or page.collection == 'teaching' or page.collection == 'industry' %}<p class="entry-meta">{{ page.venue }}{% if page.period %} · {{ page.period }}{% elsif page.term %} · {{ page.term }}{% elsif page.date %} · {{ page.date | date: '%B %Y' }}{% endif %}{% if page.location %} · {{ page.location }}{% endif %}</p>{% endif %}
         {% if page.collection == 'portfolio' and page.display_date %}<p class="entry-meta">{{ page.display_date }}</p>{% endif %}
         {% if page.paperurl %}<div class="resource-links"><a class="button button-primary" href="{{ page.paperurl }}">Read the paper</a>{% if page.codeurl %}<a class="button button-secondary" href="{{ page.codeurl }}">Code</a>{% endif %}{% if page.dataseturl %}<a class="button button-secondary" href="{{ page.dataseturl }}">Dataset</a>{% endif %}</div>{% endif %}
