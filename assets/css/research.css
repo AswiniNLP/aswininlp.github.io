@@ -1,14 +1,14 @@
 /* An editorial research identity: ink, clear space, and a considered reading rhythm. */
 :root {
-  --ink: #32192d;
-  --body: #493b48;
-  --muted: #6b5466;
-  --teal: #9d176a;
-  --accent: #9d176a;
-  --paper: #fffafd;
-  --wash: #f8edf4;
-  --line: #ead8e5;
-  --on-dark-accent: #ffb0db;
+  --ink: #442538;
+  --body: #554352;
+  --muted: #6d5065;
+  --teal: #843b69;
+  --paper: #fff9fc;
+  --wash: #f6eaf1;
+  --line: #e8d7e1;
+  --accent: #843b69;
+  --on-dark-accent: #f4b7da;
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Arial, sans-serif;
   --width: 1160px;
@@ -419,16 +419,16 @@ p { margin: 0 0 1.2rem; }
   --accent: #3d479e;
   --on-dark-accent: #c9ceff;
 }
-:root[data-palette="plum"] {
-  --ink: #442538;
-  --body: #554352;
-  --muted: #6d5065;
-  --teal: #843b69;
-  --paper: #fff9fc;
-  --wash: #f6eaf1;
-  --line: #e8d7e1;
-  --accent: #843b69;
-  --on-dark-accent: #f4b7da;
+:root[data-palette="magenta"] {
+  --ink: #32192d;
+  --body: #493b48;
+  --muted: #6b5466;
+  --teal: #9d176a;
+  --accent: #9d176a;
+  --paper: #fffafd;
+  --wash: #f8edf4;
+  --line: #ead8e5;
+  --on-dark-accent: #ffb0db;
 }
 :root[data-palette="amber"] {
   --ink: #482c19;
