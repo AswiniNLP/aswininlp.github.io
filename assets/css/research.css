@@ -99,11 +99,10 @@ p { margin: 0 0 1.2rem; }
 .research-prose p:last-child { margin-bottom: 0; }
 .research-section a { color: var(--on-dark-accent); }
 .research-map { display: grid; grid-template-columns: .95fr 1.2fr; gap: 70px; padding-top: 32px; align-items: center; }
-.research-loop { max-width: 400px; color: #cbdfd9; }
-.research-loop svg { width: 100%; overflow: visible; }
-.research-loop text { fill: #d5e4e1; font: 11px var(--sans); letter-spacing: 1.7px; }
+.research-loop { max-width: 420px; color: var(--on-dark-accent); }
+.research-loop svg { display: block; width: 100%; overflow: visible; }
+.research-loop text { fill: #fff4fa; font: 12px var(--sans); letter-spacing: 1.7px; }
 .research-loop text.loop-center { fill: #fff; font: 22px var(--serif); letter-spacing: -.5px; }
-.research-loop p { margin: 0; text-align: center; color: #b4cdca; font-size: .75rem; letter-spacing: .07em; }
 .research-directions article { display: flex; gap: 18px; padding: 20px 0; border-bottom: 1px solid #ffffff1c; }
 .research-directions article:first-child { padding-top: 0; }
 .research-directions article:last-child { border-bottom: 0; }
@@ -328,7 +327,6 @@ p { margin: 0 0 1.2rem; }
   .research-intro h2 br { display: block; }
   .research-map { grid-template-columns: 1fr; gap: 26px; }
   .research-loop { width: 100%; max-width: 320px; margin: 0 auto; }
-  .research-loop p { margin-top: -10px; }
   .research-directions h3 { font-size: 1.4rem; }
   .research-directions p { font-size: .9375rem; }
   .content-section { padding-top: 50px; }
@@ -468,13 +466,25 @@ p { margin: 0 0 1.2rem; }
   font: inherit;
 }
 .news-section { margin: 0 0 clamp(32px, 6vw, 66px); }
-.news-section h2 { margin-bottom: 18px; }
+.news-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 18px;
+  margin-bottom: 14px;
+}
+.news-heading p { margin: 0; color: var(--muted); font-size: .8125rem; }
 .news-scroll {
-  max-height: 17rem;
-  overflow-y: auto;
+  max-height: 14rem;
+  overflow-y: scroll;
   overscroll-behavior-y: contain;
   scrollbar-color: var(--muted) var(--wash);
-  padding-right: 12px;
+  scrollbar-gutter: stable;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  padding-inline: 16px 10px;
 }
 .news-list { margin: 0; padding: 0; list-style: none; }
 .news-list li {
@@ -484,13 +494,11 @@ p { margin: 0 0 1.2rem; }
   border-top: 1px solid var(--line);
   padding: 10px 0;
 }
-.news-list li:last-child { border-bottom: 1px solid var(--line); }
+.news-list li:first-child { border-top: 0; }
 .news-date { color: var(--teal); font-weight: 600; font-size: .85rem; }
-.news-undated p { grid-column: 2; }
 .news-list p { margin: 0; font-size: .95rem; }
 @media (max-width: 480px) {
   .news-list li { grid-template-columns: 1fr; gap: 3px; }
-  .news-undated p { grid-column: 1; }
 }
 .research-quote {
   margin: clamp(24px, 5vw, 60px) 0;
@@ -516,13 +524,15 @@ p { margin: 0 0 1.2rem; }
 
 @media print { .appearance-panel { display: none; } }
 
-.research-triangle { stroke: var(--on-dark-accent); stroke-opacity: .72; }
-.research-node { fill: var(--on-dark-accent); }
+.research-ring { fill: none; stroke: currentColor; stroke-opacity: .2; }
+.research-ring-inner { stroke-dasharray: 2 7; }
+.research-triangle { fill: rgba(255, 255, 255, .025); stroke: url(#research-edge); stroke-width: 2; stroke-linejoin: round; }
+.research-node { fill: var(--ink); stroke: currentColor; stroke-width: 2; }
 .research-orbit {
   display: none;
   fill: #fff;
   filter: drop-shadow(0 0 5px var(--on-dark-accent));
-  transform: translate(210px, 43px);
+  transform: translate(210px, 48px);
 }
 .motion-playing .research-orbit {
   display: block;
@@ -533,9 +543,9 @@ p { margin: 0 0 1.2rem; }
   animation-delay: -.36s;
 }
 @keyframes research-orbit {
-  0%, 100% { transform: translate(210px, 43px); }
-  33.33% { transform: translate(282px, 168px); }
-  66.67% { transform: translate(138px, 168px); }
+  0%, 100% { transform: translate(210px, 48px); }
+  33.33% { transform: translate(300px, 204px); }
+  66.67% { transform: translate(120px, 204px); }
 }
 @media (prefers-reduced-motion: reduce), print {
   .motion-playing .research-orbit { display: none; animation: none; }
