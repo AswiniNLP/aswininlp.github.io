@@ -24,6 +24,7 @@
   </script>
 </head>
 <body class="{% if page.home %}home-page{% else %}inner-page{% endif %}{% if page.collection %} document-page{% endif %}">
+  <div class="particle-background" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -60,6 +61,12 @@
   </main>
   <footer class="site-footer">
     <div class="footer-inner"><div class="footer-heading"><p class="eyebrow">Let's exchange ideas</p><h2>Good research begins<br>with a conversation.</h2><a class="contact-link" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div><div class="footer-links"><a href="{{ site.author.googlescholar }}">Google Scholar</a><a href="https://github.com/{{ site.author.github }}">GitHub</a><a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a><a href="{{ '/files/cv.pdf' | relative_url }}">Curriculum vitae</a><span>New Delhi, India</span></div></div>
+    {% if page.home %}
+    <div class="visitor-counter">
+      <a href="https://info.flagcounter.com/1dGf">Visitor statistics</a>
+      <img src="https://s01.flagcounter.com/count2/1dGf/bg_FFFFFF/txt_000000/border_CC0808/columns_4/maxflags_20/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Visitor counts by country">
+    </div>
+    {% endif %}
     <div class="footer-bottom"><span>© {{ site.time | date: '%Y' }} Aswini Kumar Padhi</span><span>Language, learning & the people they serve.</span><a href="#main">Back to top</a></div>
   </footer>
 </body>

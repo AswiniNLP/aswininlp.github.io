@@ -29,6 +29,23 @@
       if (wasOpen) menu.focus();
     });
   }
+  const motionToggle = document.querySelector('.motion-toggle');
+  if (motionToggle) {
+    let paused = false;
+    try { paused = localStorage.getItem('background-motion') === 'paused'; } catch (_) {}
+    const updateMotion = () => {
+      document.documentElement.classList.toggle('motion-paused', paused);
+      motionToggle.textContent = paused ? 'Resume background motion' : 'Pause background motion';
+    };
+    updateMotion();
+    document.documentElement.classList.add('motion-enabled');
+    motionToggle.hidden = false;
+    motionToggle.addEventListener('click', () => {
+      paused = !paused;
+      updateMotion();
+      try { localStorage.setItem('background-motion', paused ? 'paused' : 'playing'); } catch (_) {}
+    });
+  }
   const search = document.querySelector('#publication-search');
   const papers = [...document.querySelectorAll('[data-paper]')];
   const filters = [...document.querySelectorAll('[data-filter]')];
