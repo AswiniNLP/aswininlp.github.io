@@ -1,3 +1,5 @@
+- text: Selected to present at IIT Delhi Google Day.
+
 - date: "2026"
   text: Selected as a volunteer for EMNLP 2026.
 
@@ -19,3 +21,11 @@
 
 - date: "January 2026"
   text: Visited the University of Minnesota as a researcher through an NSF–DST project.
+
+- date: "2025"
+  text: Awarded the Microsoft Research India PhD Fellowship.
+  url: /experience/#honours
+  link: Fellowships and honours
+
+- date: "2025"
+  text: Our proposal on diffusion language models was selected as a finalist for the Qualcomm Innovation Fellowship India.

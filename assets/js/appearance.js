@@ -115,6 +115,7 @@
   }
 
   function updateMotion() {
+    root.classList.toggle('motion-playing', !paused && !reducedMotion.matches);
     toggle.hidden = reducedMotion.matches;
     toggle.textContent = paused ? 'Resume background motion' : 'Pause background motion';
     if (paused || reducedMotion.matches || document.hidden) {

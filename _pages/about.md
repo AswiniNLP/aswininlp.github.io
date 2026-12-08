@@ -28,18 +28,22 @@ redirect_from:
   <section class="recognition-strip" aria-label="Selected recognition"><div><span class="small-label">Fellowship · 2025</span><p>Microsoft Research India<br>PhD Fellowship</p></div><div><span class="small-label">Academic recognition · 2023</span><p>Best Postgraduate Merit Award<br>IIITM Gwalior</p></div><div><span class="small-label">Research proposal · 2025</span><p>Qualcomm Innovation Fellowship India finalist<br><a href="{{ '/experience/#honours' | relative_url }}">Fellowships & honours</a></p></div></section>
   <section class="news-section" id="news" aria-labelledby="news-title">
     <h2 id="news-title">News</h2>
-    <ul class="news-list">
-      {% for item in site.data.news %}
-      <li>
-        <span class="news-date">{{ item.date }}</span>
-        <p>{{ item.text }}{% if item.url %} <a href="{{ item.url | relative_url }}">{{ item.link }}</a>{% endif %}</p>
-      </li>
-      {% endfor %}
-    </ul>
+    <div class="news-scroll" role="region" aria-labelledby="news-title" tabindex="0">
+      <ul class="news-list">
+        {% for item in site.data.news %}
+        <li{% unless item.date %} class="news-undated"{% endunless %}>
+          {% if item.date %}<span class="news-date">{{ item.date }}</span>{% endif %}
+          <p>{{ item.text }}{% if item.url %} <a href="{{ item.url | relative_url }}">{{ item.link }}</a>{% endif %}</p>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
   </section>
   <section class="research-section" id="research" aria-labelledby="research-title">
-    <div class="research-intro"><div><p class="eyebrow">Research statement</p><h2 id="research-title">Beyond fluent.<br><em>Towards responsible.</em></h2></div><div class="research-prose"><p>A fluent response is only a starting point. In a difficult conversation, a useful language model must also understand intent, avoid escalating harm, and offer a constructive way forward.</p><p>My doctoral work at <a href="https://www.lcs2.in/">LCS2, IIT Delhi</a>, advised by <a href="https://tanmoychak.com/">Prof. Tanmoy Chakraborty</a>, studies this problem through counterspeech, controllable generation, and evaluation. I am also interested in diffusion language models and the learning dynamics behind model behaviour.</p></div></div>
-    <div class="research-map"><div class="research-loop"><svg viewBox="0 0 420 260" role="img" aria-labelledby="loop-title"><title id="loop-title">Generation, evaluation, and alignment inform one another in the study of safer language models</title><defs><pattern id="research-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".14"/></pattern></defs><rect width="420" height="260" fill="url(#research-grid)"/><circle cx="210" cy="126" r="83" fill="none" stroke="currentColor" stroke-opacity=".28"/><circle cx="210" cy="126" r="56" fill="none" stroke="currentColor" stroke-opacity=".13"/><path d="M210 43 282 168 138 168Z" fill="none" stroke="#dca36a" stroke-width="1.5"/><circle cx="210" cy="43" r="6" fill="#dca36a"/><circle cx="282" cy="168" r="6" fill="#dca36a"/><circle cx="138" cy="168" r="6" fill="#dca36a"/><text x="210" y="21" text-anchor="middle">GENERATE</text><text x="310" y="194" text-anchor="middle">EVALUATE</text><text x="102" y="194" text-anchor="middle">ALIGN</text><text class="loop-center" x="210" y="126" text-anchor="middle">Human</text><text class="loop-center" x="210" y="148" text-anchor="middle">impact</text></svg><p>A connected research agenda</p></div><div class="research-directions">{% for direction in site.data.research %}<article><span class="direction-marker" aria-hidden="true"></span><div><h3>{{ direction.title }}</h3><p>{{ direction.description }}</p></div></article>{% endfor %}</div></div>
+    <div class="research-intro"><div><h2 id="research-title">Safer language models<br><em>for online conversations</em></h2></div><div class="research-prose"><p>A fluent response is only a starting point. In a difficult conversation, a useful language model must also understand intent, avoid escalating harm, and offer a constructive way forward.</p><p>My doctoral work at <a href="https://www.lcs2.in/">LCS2, IIT Delhi</a>, advised by <a href="https://tanmoychak.com/">Prof. Tanmoy Chakraborty</a>, studies this problem through counterspeech, controllable generation, and evaluation. I am also interested in diffusion language models and the learning dynamics behind model behaviour.</p></div></div>
+    <div class="research-map"><div class="research-loop"><svg viewBox="0 0 420 260" role="img" aria-labelledby="loop-title"><title id="loop-title">Generation, evaluation, and alignment inform one another in the study of safer language models</title><defs><pattern id="research-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="currentColor" opacity=".14"/></pattern></defs><rect width="420" height="260" fill="url(#research-grid)"/><circle cx="210" cy="126" r="83" fill="none" stroke="currentColor" stroke-opacity=".28"/><circle cx="210" cy="126" r="56" fill="none" stroke="currentColor" stroke-opacity=".13"/><path class="research-triangle" d="M210 43 282 168 138 168Z" fill="none" stroke-width="1.5"/>
+      <circle class="research-node" cx="210" cy="43" r="5"/><circle class="research-node" cx="282" cy="168" r="5"/><circle class="research-node" cx="138" cy="168" r="5"/>
+      <circle class="research-orbit" r="4" aria-hidden="true"/><circle class="research-orbit research-orbit-trail" r="2.5" aria-hidden="true"/><text x="210" y="21" text-anchor="middle">GENERATE</text><text x="310" y="194" text-anchor="middle">EVALUATE</text><text x="102" y="194" text-anchor="middle">ALIGN</text><text class="loop-center" x="210" y="126" text-anchor="middle">Human</text><text class="loop-center" x="210" y="148" text-anchor="middle">impact</text></svg><p>A connected research agenda</p></div><div class="research-directions">{% for direction in site.data.research %}<article><span class="direction-marker" aria-hidden="true"></span><div><h3>{{ direction.title }}</h3><p>{{ direction.description }}</p></div></article>{% endfor %}</div></div>
   </section>
   <figure class="research-quote">
     <blockquote cite="https://calteches.library.caltech.edu/51/2/CargoCult.htm">“The first principle is that you must not fool yourself”</blockquote>
