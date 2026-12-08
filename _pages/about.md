@@ -47,7 +47,7 @@ redirect_from:
     <div class="research-map">
       <div class="research-loop">
         <svg viewBox="0 0 420 254" role="img" aria-labelledby="loop-title">
-          <title id="loop-title">Generation, evaluation, and alignment inform one another in the study of safer language models</title>
+          <title id="loop-title">Generation, alignment, and evaluation inform one another in the study of safer language models</title>
           <defs>
             <radialGradient id="research-halo">
               <stop stop-color="currentColor" stop-opacity=".16"/>

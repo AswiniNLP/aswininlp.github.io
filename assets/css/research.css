@@ -554,8 +554,8 @@ p { margin: 0 0 1.2rem; }
 }
 @keyframes research-orbit {
   0%, 100% { transform: translate(210px, 48px); }
-  33.33% { transform: translate(300px, 204px); }
-  66.67% { transform: translate(120px, 204px); }
+  33.33% { transform: translate(120px, 204px); }
+  66.67% { transform: translate(300px, 204px); }
 }
 @media (prefers-reduced-motion: reduce), print {
   .motion-playing .research-orbit { display: none; animation: none; }
