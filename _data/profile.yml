@@ -1,6 +1,6 @@
 positions:
   - institution: "Indian Institute of Technology Delhi"
-    logo: "/images/organizations/iit-delhi.png"
+    logo: "/images/organizations/iit-delhi-red.png"
     role: "Doctoral Researcher · LCS2"
     period: "2023–present"
     description: "Research on language-model safety, counterspeech, and the evaluation and alignment of language models, advised by Prof. Tanmoy Chakraborty."
@@ -33,7 +33,7 @@ positions:
     url: "/industry/"
 education:
   - institution: "Indian Institute of Technology Delhi"
-    logo: "/images/organizations/iit-delhi.png"
+    logo: "/images/organizations/iit-delhi-red.png"
     degree: "PhD · Computer Science"
     period: "2023–present"
     detail: "Laboratory for Computational Social Systems · Advisor: Prof. Tanmoy Chakraborty"
